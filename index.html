@@ -93,8 +93,9 @@ details.cfg summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter
       <div class="note" id="branchNote"></div>
     </div>
     <div class="field">
-      <label for="year">Year</label>
+      <label for="year">Year <span class="opt">— or evergreen</span></label>
       <select id="year"></select>
+      <div class="note" id="yearNote"></div>
     </div>
   </div>
 
@@ -167,6 +168,12 @@ details.cfg summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter
     </div>
   </div>
 
+  <div class="field" id="partnerField" hidden>
+    <label for="partner">Partner name <span class="opt">— up to three words, becomes utm_source</span></label>
+    <input id="partner" placeholder="globe and mail" autocomplete="off">
+    <div class="note" id="partnerNote"></div>
+  </div>
+
   <div class="row c2">
     <div class="field">
       <label for="term">utm_term <span class="opt">— optional</span></label>
@@ -237,6 +244,7 @@ const TOKEN    = "";          // must match TOKEN in Code.gs
 const BRANCHES = [{"id": "7690", "name": "highland-hills"}, {"id": "7670", "name": "pleasantview"}, {"id": "7660", "name": "glendale"}, {"id": "7650", "name": "brampton"}, {"id": "7640", "name": "capital"}, {"id": "7610", "name": "glen-oaks"}, {"id": "7600", "name": "forest-lawn"}, {"id": "5690", "name": "eden-brook"}, {"id": "5680", "name": "hillcrest"}, {"id": "5630", "name": "glenwood"}, {"id": "5380", "name": "fair-haven"}, {"id": "5320", "name": "regina"}, {"id": "5180", "name": "glen-eden"}, {"id": "5160", "name": "westlawn"}, {"id": "5070", "name": "mountain-view"}, {"id": "5060", "name": "valley-view"}, {"id": "5050", "name": "rideau"}, {"id": "5030", "name": "evergreen"}, {"id": "5000", "name": "chapel-lawn"}, {"id": "0701", "name": "glenview"}, {"id": "0671", "name": "westlawn"}, {"id": "0661", "name": "cedar-valley"}, {"id": "0651", "name": "hatley"}, {"id": "0641", "name": "valley-view"}, {"id": "0631", "name": "glenwood"}, {"id": "0621", "name": "evergreen"}, {"id": "0611", "name": "mountain-view"}, {"id": "0601", "name": "eden-brook"}, {"id": "0471", "name": "glenlawn"}, {"id": "0461", "name": "glen-eden"}, {"id": "0451", "name": "chapel-lawn"}, {"id": "0441", "name": "sunset"}, {"id": "0431", "name": "hillcrest"}, {"id": "0421", "name": "regina"}, {"id": "0411", "name": "prince-albert"}, {"id": "0391", "name": "pineridge"}, {"id": "0381", "name": "lakeview"}, {"id": "0351", "name": "highland-hills"}, {"id": "0341", "name": "brampton"}, {"id": "0301", "name": "victoria"}, {"id": "0291", "name": "greenlawn"}, {"id": "0281", "name": "burlington"}, {"id": "0271", "name": "glendale"}, {"id": "0261", "name": "pleasantview"}, {"id": "0241", "name": "forest-lawn"}, {"id": "0231", "name": "memory"}, {"id": "0221", "name": "white-chapel"}, {"id": "0211", "name": "chapel-hill"}, {"id": "0201", "name": "glen-oaks"}, {"id": "0181", "name": "highland"}, {"id": "0171", "name": "resthaven"}, {"id": "0161", "name": "rosemount"}, {"id": "0151", "name": "capital"}, {"id": "0142", "name": "rideau"}, {"id": "0121", "name": "glenhaven"}, {"id": "0101", "name": "mountlawn"}, {"id": "0071", "name": "dartmouth"}, {"id": "0061", "name": "oakridge"}, {"id": "0021", "name": "fair-haven"}, {"id": "8888", "name": "dennis-toll-fh"}, {"id": "7830", "name": "leclair-cremation-centre"}, {"id": "7820", "name": "adams-funeral-home"}, {"id": "7800", "name": "harbourview"}, {"id": "7760", "name": "windsor-cremation"}, {"id": "7750", "name": "niagara-cremation"}, {"id": "7740", "name": "scc-london"}, {"id": "7730", "name": "maple-leaf-cremation"}, {"id": "7720", "name": "bay-of-quinte"}, {"id": "7710", "name": "kingston-cremation"}, {"id": "7700", "name": "scc-niagara"}, {"id": "7680", "name": "memory-garden"}, {"id": "7630", "name": "victoria-greenlawn"}, {"id": "7620", "name": "mount-lawn"}, {"id": "7590", "name": "kelly-orleans"}, {"id": "7580", "name": "kelly-kanata"}, {"id": "7570", "name": "kelly-barrhaven"}, {"id": "7560", "name": "kelly-walkley"}, {"id": "7550", "name": "kelly-carling"}, {"id": "7540", "name": "kelly-somerset"}, {"id": "7520", "name": "peterborough-cremation"}, {"id": "7500", "name": "robert-reid"}, {"id": "7490", "name": "burke"}, {"id": "7480", "name": "highland-scarborough"}, {"id": "7460", "name": "memorial"}, {"id": "7450", "name": "lynett"}, {"id": "7440", "name": "highland-markham"}, {"id": "7410", "name": "melady"}, {"id": "7400", "name": "marcotte"}, {"id": "7380", "name": "janisse"}, {"id": "7370", "name": "nisbett"}, {"id": "7360", "name": "penetanguishene"}, {"id": "7350", "name": "nicholls"}, {"id": "7340", "name": "oneill"}, {"id": "7320", "name": "mccallum-palla"}, {"id": "7290", "name": "taylor-newmarket"}, {"id": "7280", "name": "jenkens"}, {"id": "7240", "name": "mceachnie"}, {"id": "7230", "name": "tompkins-township"}, {"id": "7220", "name": "tompkins-central"}, {"id": "7190", "name": "butler-niagara"}, {"id": "7170", "name": "mcd-b-scarborough"}, {"id": "7140", "name": "oakview"}, {"id": "7130", "name": "scott-woodbridge"}, {"id": "7120", "name": "scott-weston-road"}, {"id": "7110", "name": "scott-brampton"}, {"id": "7080", "name": "morris-sutton"}, {"id": "7070", "name": "james-h-sutton"}, {"id": "7050", "name": "l-g-wallace"}, {"id": "7040", "name": "scc-hamilton"}, {"id": "7020", "name": "d-b-burlington"}, {"id": "7010", "name": "d-b-ancaster"}, {"id": "7000", "name": "j-j-patterson-sons"}, {"id": "5780", "name": "calgary-cremation"}, {"id": "5760", "name": "central-alberta-cremation"}, {"id": "5750", "name": "cb-surrey"}, {"id": "5740", "name": "nova-scotia-coroners"}, {"id": "5730", "name": "montreal-cremation-services"}, {"id": "5720", "name": "cole-harbour"}, {"id": "5710", "name": "red-deer"}, {"id": "5700", "name": "eventide"}, {"id": "5670", "name": "halifax-regional-crematorium"}, {"id": "5660", "name": "glen-lawn"}, {"id": "5640", "name": "leydens-calgary"}, {"id": "5620", "name": "r-d-lindsay-windsor"}, {"id": "5500", "name": "scott-mississauga"}, {"id": "5490", "name": "garneau"}, {"id": "5450", "name": "campbells-funeral-home"}, {"id": "5310", "name": "park"}, {"id": "5300", "name": "river-park"}, {"id": "5280", "name": "canadian-alternative"}, {"id": "5270", "name": "delta"}, {"id": "5260", "name": "armstrong"}, {"id": "5240", "name": "sands-nanaimo"}, {"id": "5230", "name": "sands-duncan"}, {"id": "5220", "name": "victoria-cremation-services"}, {"id": "5210", "name": "sands-colwood"}, {"id": "5200", "name": "sands-victoria"}, {"id": "5190", "name": "atlantic-dartmouth"}, {"id": "5140", "name": "richmond"}, {"id": "5130", "name": "avalon-surrey"}, {"id": "5120", "name": "atlantic-sackville"}, {"id": "5110", "name": "south-side"}, {"id": "5100", "name": "desjardins"}, {"id": "5090", "name": "atlantic-halifax"}, {"id": "5080", "name": "winnipeg-cremation"}, {"id": "7960", "name": "scc-london"}, {"id": "4000", "name": "fond-farewells"}, {"id": "0000", "name": "national"}, {"id": "6190", "name": "bay-gardens-burlington"}, {"id": "6200", "name": "bay-gardens-hamilton"}, {"id": "0741", "name": "bayview-cemetery"}, {"id": "6170", "name": "steele-funeral-home"}, {"id": "5510", "name": "dartmouth-memorial-gardens"}, {"id": "7840", "name": "marshall-driver"}, {"id": "6180", "name": "scc-bloor-west"}, {"id": "7780", "name": "scc-north-gta"}, {"id": "7880", "name": "scc-ottawa"}, {"id": "7810", "name": "brantford-toll-funeral"}, {"id": "7860", "name": "banwell-windsor-chapel"}, {"id": "7850", "name": "central-windsor-chapel"}, {"id": "7870", "name": "south-windsor-chapel"}, {"id": "4010", "name": "fond-farewells-toronto"}, {"id": "5860", "name": "grays-funeral"}, {"id": "1111", "name": "simple-choice"}, {"id": "0141", "name": "rideau-cemetery"}, {"id": "5820", "name": "red-deer-cremation-basics"}, {"id": "6100", "name": "scc-windsor"}, {"id": "7950", "name": "kingston-cremation-basics"}, {"id": "7980", "name": "belleville-cremation-basics"}, {"id": "5870", "name": "oakridge-chapel"}, {"id": "6220", "name": "marshal-funeral"}, {"id": "5840", "name": "regina-cremation"}, {"id": "7930", "name": "scc-kw"}];
 const OBJECTIVES = ["awareness","traffic","lead-gen","calls","bookings","event-registrations","newsletter-signup","sales","retargeting"];
 const SOURCES    = ["google","bing","meta","facebook","instagram","linkedin","tiktok","youtube","reddit","email","newsletter","direct-mail","partner"];
+const PARTNER_MEDIUMS = ["print","referral"];   // the only mediums offered when source = partner
 const MEDIUMS    = [
   { v:"cpc",          note:"Paid Search in GA4 when the source is a search engine." },
   { v:"paid-social",  note:"Paid Social in GA4." },
@@ -250,18 +258,27 @@ const MEDIUMS    = [
   { v:"sms",          note:"SMS in GA4." }
 ];
 const YEARS = [2026,2027,2028,2025];
+const EVERGREEN_TOKEN = "evergreen";   // set to "" to leave no time token at all
 /* ========================================================================= */
 
 const $ = id => document.getElementById(id);
-const state = { known:new Set(), saved:[], periodType:"none", linkType:"direct" };
+const state = { known:new Set(), saved:[], periodType:"none", linkType:"direct", partnerOn:false };
 
 /* populate */
 BRANCHES.forEach(b => $('branchList').appendChild(Object.assign(document.createElement('option'),{value:b.id + " \u2014 " + b.name})));
 OBJECTIVES.forEach(c => $('objectiveList').appendChild(Object.assign(document.createElement('option'),{value:c})));
 SOURCES.forEach(c => $('sourceList').appendChild(Object.assign(document.createElement('option'),{value:c})));
 YEARS.forEach(y => $('year').appendChild(new Option(y,y)));
-$('medium').appendChild(new Option("— choose —",""));
-MEDIUMS.forEach(m => $('medium').appendChild(new Option(m.v,m.v)));
+$('year').appendChild(new Option("evergreen — no year",""));
+function fillMediums(limitTo){
+  const keep = $('medium').value;
+  const list = limitTo ? limitTo.map(v => MEDIUMS.find(m => m.v === v)).filter(Boolean) : MEDIUMS;
+  $('medium').innerHTML = "";
+  $('medium').appendChild(new Option("— choose —",""));
+  list.forEach(m => $('medium').appendChild(new Option(m.v,m.v)));
+  $('medium').value = list.some(m => m.v === keep) ? keep : "";
+}
+fillMediums(null);
 
 /* helpers */
 const slug = s => (s||"").toString().trim().toLowerCase()
@@ -298,6 +315,13 @@ segment('linkType', v => {
 });
 
 /* assembly */
+const isPartner = () => slug($('source').value) === 'partner';
+function partnerWords(){
+  return $('partner').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+}
+function partnerSlug(){
+  return partnerWords().slice(0,3).join("-").replace(/[^a-z0-9\-]/g,"").replace(/-{2,}/g,"-").replace(/^-|-$/g,"");
+}
 function branchParts(){
   const raw = $('branch').value.trim();
   if (!raw) return null;
@@ -316,9 +340,10 @@ function branchParts(){
   return { id:raw, name:"", known:false };
 }
 function campaignAuto(){
-  const period = state.periodType === 'none' ? "" : $('periodValue').value;
-  const yearTok = String($('year').value).slice(2);
-  const stamp = period ? "fy" + yearTok + "-" + period : "fy" + yearTok;
+  const yr = $('year').value;                                    // "" = evergreen
+  const period = (state.periodType === 'none' || !yr) ? "" : $('periodValue').value;
+  const stamp = !yr ? EVERGREEN_TOKEN
+              : (period ? "fy" + yr.slice(2) + "-" + period : "fy" + yr.slice(2));
   const b = branchParts();
   return [b && b.id, b && b.name, stamp, slug($('descriptor').value), slug($('objective').value)].filter(Boolean).join("_");
 }
@@ -326,7 +351,8 @@ function values(){
   return {
     branch: (branchParts() || {}).id || "", branch_name: (branchParts() || {}).name || "",
     campaign: campSlug($('campaign').value),  // underscores are separators here, so they survive
-    source: slug($('source').value), medium: $('medium').value,
+    source: isPartner() ? partnerSlug() : slug($('source').value), medium: $('medium').value,
+    partner: isPartner() ? partnerSlug() : "",
     term: slug($('term').value), content: slug($('content').value),
     url: $('url').value.trim(), owner: $('owner').value.trim(), note: $('note').value.trim()
   };
@@ -357,7 +383,7 @@ function assemble(v){
 function stepDone(n, v){
   if (n === 1){ const b = branchParts(); return !!v.campaign && !!b && !b.ambiguous; }
   if (n === 2) return state.linkType === 'template' ? true : !!v.url && /^https?:\/\//i.test(v.url);
-  if (n === 3) return !!v.source && !!v.medium;
+  if (n === 3) return !!v.source && !!v.medium && (!isPartner() || partnerWords().length > 0);
   return true;
 }
 
@@ -378,6 +404,12 @@ function validate(v, a){
     add('warn','cpc with source ' + v.source + ' reads as Paid Other, not Paid Search.');
   if (state.linkType === 'template' && !/\{/.test(v.term||"") && v.term)
     add('warn','In a tracking template, utm_term is usually {keyword} rather than a fixed value.');
+  if (isPartner()){
+    const w = partnerWords();
+    if (!w.length) add('bad','Enter the partner name — utm_source=partner would collapse every partner into one row in GA4.');
+    else if (w.length > 3) add('warn','Partner name trimmed to three words: ' + partnerSlug() + '.');
+    if (v.medium && !PARTNER_MEDIUMS.includes(v.medium)) add('warn','Partner links should use print or referral.');
+  }
   const bp = branchParts();
   if (bp && bp.ambiguous) add('bad','That branch name is shared by ' + bp.ambiguous.length + ' IDs. Choose one from the list.');
   else if (bp && !bp.known) add('warn','Branch \u201c' + (bp.id || bp.name) + '\u201d is not in the roster of ' + BRANCHES.length + '.');
@@ -394,12 +426,32 @@ function render(){
   const auto = campaignAuto(), len = $('campaign').value.length;
   $('campaignNote').textContent = (auto && $('campaign').value !== auto ? "auto: " + auto + "  ·  " : "") + (len ? len + " / 100 chars" : "");
 
+  const evergreen = !$('year').value;
+  $('yearNote').textContent = evergreen ? "No fiscal token — the period toggle is off." : "";
+  $('periodType').querySelectorAll('button').forEach(btn => btn.disabled = evergreen);
+  if (evergreen && state.periodType !== 'none'){
+    state.periodType = 'none';
+    $('periodType').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.v === 'none'));
+    $('periodValue').innerHTML = '<option value="">—</option>'; $('periodValue').disabled = true;
+  }
+
   const b = branchParts();
   $('branchNote').className = "note" + (b && !b.known ? " warn" : "");
   $('branchNote').textContent = !b ? ""
     : b.ambiguous ? "That name belongs to " + b.ambiguous.length + " branches (" + b.ambiguous.join(", ") + "). Pick the ID."
     : b.known ? b.id + " \u2192 " + b.name
     : "Not in the roster \u2014 the ID and name will not match the rest of the sheet.";
+
+  const partnerOn = isPartner();
+  $('partnerField').hidden = !partnerOn;
+  if (partnerOn !== state.partnerOn){ state.partnerOn = partnerOn; fillMediums(partnerOn ? PARTNER_MEDIUMS : null); }
+  if (partnerOn){
+    const w = partnerWords();
+    $('partnerNote').className = "note" + (w.length > 3 ? " warn" : "");
+    $('partnerNote').textContent = !w.length ? "Required — this is what GA4 records as the source."
+      : w.length > 3 ? "Three words maximum. Only the first three are used: " + partnerSlug()
+      : "utm_source = " + partnerSlug();
+  } else $('partnerNote').textContent = "";
 
   const m = MEDIUMS.find(x => x.v === v.medium);
   $('mediumNote').textContent = m ? m.note : "";
@@ -430,6 +482,7 @@ function render(){
 }
 document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
 $('campaign').addEventListener('input', () => $('campaign').dataset.touched = "1");
+$('partner').addEventListener('blur', () => { $('partner').value = partnerWords().slice(0,3).join(" "); render(); });
 ['descriptor','objective','source','term','content'].forEach(id =>
   $(id).addEventListener('blur', () => { const f = slug($(id).value); if (f !== $(id).value){ $(id).value = f; render(); } }));
 
@@ -442,7 +495,8 @@ $('copyBtn').onclick = async () => {
 };
 $('resetBtn').onclick = () => {
   if (typeof confirm === 'function' && !confirm("Clear every field and start a new link? Saved rows stay in the sheet.")) return;
-  ['branch','descriptor','objective','campaign','url','source','term','content','note'].forEach(id => $(id).value = "");
+  ['branch','descriptor','objective','campaign','url','source','partner','term','content','note'].forEach(id => $(id).value = "");
+  state.partnerOn = false; $('partnerField').hidden = true; fillMediums(null);
   $('campaign').dataset.touched = "";
   $('medium').value = ""; $('year').selectedIndex = 0;
   $('periodType').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'none'));
@@ -459,7 +513,7 @@ function paintLog(){
 }
 $('csvBtn').onclick = () => {
   if (!state.saved.length) return toast("Nothing to export");
-  const cols = ["timestamp","owner","branch","branch_name","campaign","source","medium","term","content","link_type","landing_page","final_url","note"];
+  const cols = ["timestamp","owner","branch","branch_name","campaign","source","partner","medium","term","content","link_type","landing_page","final_url","note"];
   const csv = [cols.join(",")].concat(state.saved.map(r => cols.map(c => '"' + String(r[c]||"").replace(/"/g,'""') + '"').join(","))).join("\n");
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "utm-session.csv"; a.click();
 };
@@ -481,7 +535,7 @@ async function post(payload){
 $('saveBtn').onclick = async () => {
   const v = values(), a = assemble(v);
   const rec = { timestamp:new Date().toISOString(), owner:v.owner, branch:v.branch, branch_name:v.branch_name,
-    campaign:v.campaign, source:v.source, medium:v.medium, term:v.term, content:v.content,
+    campaign:v.campaign, source:v.source, partner:v.partner, medium:v.medium, term:v.term, content:v.content,
     link_type:state.linkType, landing_page:a.base, final_url:a.link, note:v.note, status:"sending…" };
   state.saved.unshift(rec); paintLog();
   try { rec.status = await post(rec); state.known.add(v.campaign); toast(rec.status === "in sheet" ? "Row added" : "Sent — check the sheet"); }
