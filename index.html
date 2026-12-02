@@ -254,11 +254,11 @@ const MEDIUMS    = [
   { v:"social",       note:"Organic Social — do not use for paid placements." },
   { v:"referral",     note:"Referral. The right choice for partner and listing links." },
   { v:"affiliate",    note:"Affiliates in GA4." },
-  { v:"print",        note:"No GA4 default channel — lands in Unassigned unless you build a custom group." },
+  { v:"print",        note:"Not a GA4 default — picked up by the custom channel group." },
   { v:"sms",          note:"SMS in GA4." }
 ];
 const YEARS = [2026,2027,2028,2025];
-const EVERGREEN_TOKEN = "evergreen";   // set to "" to leave no time token at all
+const EVERGREEN_TOKEN = "";   // token for evergreen campaigns; "" leaves no time segment in the name
 /* ========================================================================= */
 
 const $ = id => document.getElementById(id);
@@ -339,11 +339,16 @@ function branchParts(){
   if (byName.length > 1) return { id:"", name:slug(raw), known:false, ambiguous:byName.map(b => b.id) };
   return { id:raw, name:"", known:false };
 }
-function campaignAuto(){
+function stampValue(){
   const yr = $('year').value;                                    // "" = evergreen
   const period = (state.periodType === 'none' || !yr) ? "" : $('periodValue').value;
-  const stamp = !yr ? EVERGREEN_TOKEN
-              : (period ? "fy" + yr.slice(2) + "-" + period : "fy" + yr.slice(2));
+  return !yr ? EVERGREEN_TOKEN
+             : (period ? "fy" + yr.slice(2) + "-" + period : "fy" + yr.slice(2));
+}
+// Logged to the sheet even when the campaign name carries no time segment.
+function periodLabel(){ const yr = $('year').value; return yr ? (stampValue() || "fy" + yr.slice(2)) : "evergreen"; }
+function campaignAuto(){
+  const stamp = stampValue();
   const b = branchParts();
   return [b && b.id, b && b.name, stamp, slug($('descriptor').value), slug($('objective').value)].filter(Boolean).join("_");
 }
@@ -513,7 +518,7 @@ function paintLog(){
 }
 $('csvBtn').onclick = () => {
   if (!state.saved.length) return toast("Nothing to export");
-  const cols = ["timestamp","owner","branch","branch_name","campaign","source","partner","medium","term","content","link_type","landing_page","final_url","note"];
+  const cols = ["timestamp","owner","branch","branch_name","period","campaign","source","partner","medium","term","content","link_type","landing_page","final_url","note"];
   const csv = [cols.join(",")].concat(state.saved.map(r => cols.map(c => '"' + String(r[c]||"").replace(/"/g,'""') + '"').join(","))).join("\n");
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "utm-session.csv"; a.click();
 };
@@ -534,7 +539,7 @@ async function post(payload){
 }
 $('saveBtn').onclick = async () => {
   const v = values(), a = assemble(v);
-  const rec = { timestamp:new Date().toISOString(), owner:v.owner, branch:v.branch, branch_name:v.branch_name,
+  const rec = { timestamp:new Date().toISOString(), owner:v.owner, branch:v.branch, branch_name:v.branch_name, period:periodLabel(),
     campaign:v.campaign, source:v.source, partner:v.partner, medium:v.medium, term:v.term, content:v.content,
     link_type:state.linkType, landing_page:a.base, final_url:a.link, note:v.note, status:"sending…" };
   state.saved.unshift(rec); paintLog();
